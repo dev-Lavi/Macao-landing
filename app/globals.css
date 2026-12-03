@@ -288,3 +288,202 @@
     mask-image: none;
   }
 }
+
+/* ─── Legal / support document typography ────────────────────────────────────
+   Hand-rolled instead of pulling in @tailwindcss/typography: these pages only
+   need a narrow, readable subset of it. */
+@layer components {
+  .legal-prose {
+    max-width: 74ch;
+    color: var(--brown-80);
+  }
+
+  .legal-prose > * + * {
+    margin-top: 1rem;
+  }
+
+  .legal-prose h2 {
+    margin-top: 2.75rem;
+    scroll-margin-top: 7rem;
+    font-size: 1.3125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--brown);
+  }
+
+  .legal-prose h3 {
+    margin-top: 1.75rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--brown);
+  }
+
+  .legal-prose h2 + *,
+  .legal-prose h3 + * {
+    margin-top: 0.75rem;
+  }
+
+  .legal-prose p,
+  .legal-prose li {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .legal-prose ul,
+  .legal-prose ol {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.15rem;
+  }
+
+  .legal-prose ul {
+    list-style: disc;
+  }
+
+  .legal-prose ol {
+    list-style: decimal;
+  }
+
+  .legal-prose li::marker {
+    color: var(--brown-40);
+  }
+
+  .legal-prose strong {
+    font-weight: 600;
+    color: var(--brown);
+  }
+
+  .legal-prose a {
+    color: var(--orange);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .legal-prose a:hover {
+    color: #d14a20;
+  }
+
+  .legal-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1.5px solid var(--line);
+    font-size: 14px;
+  }
+
+  .legal-prose th,
+  .legal-prose td {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.55;
+  }
+
+  .legal-prose thead th {
+    background: var(--cream);
+    font-family: theme("fontFamily.display");
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--brown);
+  }
+
+  .legal-prose tbody tr:last-child th,
+  .legal-prose tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .legal-prose hr {
+    margin-top: 2.25rem;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .legal-prose .legal-callout {
+    margin-top: 1.5rem;
+    border-radius: 20px;
+    border: 1.5px solid var(--line);
+    background: var(--cream);
+    padding: 16px 18px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .legal-prose .legal-callout strong {
+    display: block;
+    margin-bottom: 4px;
+    font-family: theme("fontFamily.display");
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+
+  .legal-prose .legal-updated {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+    font-size: 13px;
+    color: var(--brown-60);
+  }
+
+  /* FAQ accordion — native <details>, no client JavaScript. */
+  .faq-item {
+    border-radius: 20px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    padding: 4px 18px;
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .faq-item[open] {
+    border-color: rgba(92, 61, 46, 0.28);
+    box-shadow: 0 6px 18px rgba(92, 61, 46, 0.07);
+  }
+
+  .faq-item summary {
+    display: flex;
+    cursor: pointer;
+    list-style: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    font-family: theme("fontFamily.display");
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--brown);
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: "+";
+    flex: none;
+    font-family: theme("fontFamily.sans");
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--brown-40);
+  }
+
+  .faq-item[open] summary::after {
+    content: "–";
+    color: var(--brown);
+  }
+
+  .faq-item > p {
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--brown-80);
+  }
+
+  .faq-item > p + p {
+    margin-top: -8px;
+  }
+}

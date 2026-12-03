@@ -1,31 +1,35 @@
+import { legalLinks, site, supportLinks } from "@/lib/site";
+
 const columns = [
   {
     title: "Explore",
     links: [
-      { href: "#features", label: "Features" },
-      { href: "#how-it-works", label: "How it works" },
-      { href: "#missions", label: "Situation missions" },
-      { href: "#languages", label: "Languages" },
+      { href: "/#features", label: "Features" },
+      { href: "/#how-it-works", label: "How it works" },
+      { href: "/#missions", label: "Situation missions" },
+      { href: "/#languages", label: "Languages" },
     ],
   },
   {
     title: "Learn",
     links: [
-      { href: "#download", label: "Get the app" },
-      { href: "#features", label: "AI voice tutor" },
-      { href: "#analytics-title", label: "Fluency tracking" },
-      { href: "#languages", label: "Right-to-left support" },
+      { href: "/#download", label: "Get the app" },
+      { href: "/#features", label: "AI voice tutor" },
+      { href: "/#analytics-title", label: "Fluency tracking" },
+      { href: "/#languages", label: "Right-to-left support" },
     ],
   },
+  { title: "Support", links: supportLinks },
+  { title: "Legal", links: legalLinks },
 ];
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-bg">
       <div className="container-page py-12 lg:py-14">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
-            <a href="#top" className="inline-flex items-center gap-2.5" aria-label="MacaoAI home">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <a href="/#top" className="inline-flex items-center gap-2.5" aria-label="MacaoAI home">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/assets/logo-owl.svg"
@@ -49,6 +53,12 @@ export function SiteFooter() {
               </span>
               Built for Android 7.0 and newer
             </p>
+            <a
+              href={`mailto:${site.supportEmail}`}
+              className="mt-3 inline-block break-all text-[12px] font-medium text-brown-60 underline underline-offset-2 transition-colors hover:text-brown"
+            >
+              {site.supportEmail}
+            </a>
           </div>
 
           {columns.map((column) => (
@@ -58,7 +68,7 @@ export function SiteFooter() {
               </h2>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
-                  <li key={link.label}>
+                  <li key={`${column.title}-${link.label}`}>
                     <a
                       href={link.href}
                       className="text-[14px] text-brown-80 transition-colors hover:text-brown"

@@ -5,7 +5,10 @@ const siteUrl = "https://macaoai.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "MacaoAI — Speak a new language before you land",
+  title: {
+    default: "MacaoAI — Speak a new language before you land",
+    template: "%s · MacaoAI",
+  },
   description:
     "Chat with Macao, your AI owl tutor, in 20 languages. Real voice conversations, gentle corrections and travel missions that prepare you for the moment it matters.",
   applicationName: "MacaoAI",

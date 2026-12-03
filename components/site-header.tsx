@@ -3,11 +3,12 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Close, Menu } from "./icons";
 
+// Root-relative anchors so the header still works from /privacy-policy, /faq, etc.
 const links = [
-  { href: "#features", label: "Features" },
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#missions", label: "Missions" },
-  { href: "#languages", label: "Languages" },
+  { href: "/#features", label: "Features" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#missions", label: "Missions" },
+  { href: "/#languages", label: "Languages" },
 ];
 
 export function SiteHeader() {
@@ -28,7 +29,7 @@ export function SiteHeader() {
         <div className="rounded-5xl border border-line/80 bg-bg/85 px-4 shadow-sm backdrop-blur-md sm:px-5">
           <div className="flex h-16 items-center justify-between gap-4">
             <a
-              href="#top"
+              href="/#top"
               className="flex shrink-0 items-center gap-2.5 rounded-full focus-visible:outline-offset-4"
               aria-label="MacaoAI home"
             >
@@ -63,7 +64,7 @@ export function SiteHeader() {
 
             <div className="flex items-center gap-2">
               <a
-                href="#download"
+                href="/#download"
                 className="btn btn-brown hidden h-11 px-5 py-0 text-[15px] sm:inline-flex"
               >
                 Start free
@@ -107,7 +108,7 @@ export function SiteHeader() {
                 ))}
               </ul>
               <a
-                href="#download"
+                href="/#download"
                 onClick={() => setOpen(false)}
                 className="btn btn-brown mt-3 w-full"
               >
